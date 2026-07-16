@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Trade Planner | Risk & Position Size Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <button id="theme-toggle" class="theme-btn">☀️ Light Mode</button>
+            <div class="brand">
+                <h1>Trade <span>Planner</span></h1>
+                <p>Advanced Risk & Position Management</p>
+            </div>
+        </header>
+
+        <div class="market-selector">
+            <button class="market-btn active" data-market="crypto-stock">Crypto & Stocks</button>
+            <button class="market-btn" data-market="forex-gold">Forex & Gold (XAU/USD)</button>
+        </div>
+
+        <main class="calculator-grid">
+            
+           <section class="panel input-panel">
+                
+                <div class="input-row" style="margin-bottom: 25px;">
+                    <div class="input-group">
+                        <label>Select Market Currency</label>
+                        <select id="currency-selector" class="js-calc-input" style="background-color: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 16px; border-radius: 8px; outline: none; cursor: pointer; font-weight: 600;">
+                            <option value="$">USD ($) - International / Crypto</option>
+                            <option value="Rs. ">PKR (Rs) - Local PSX</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Account Balance</label>
+                        <input type="number" id="acc-balance" class="js-calc-input" placeholder="1000" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label>Risk (%)</label>
+                        <input type="number" id="risk-percent" class="js-calc-input" placeholder="2" autocomplete="off">
+                    </div>
+                </div>
+
+                <div id="crypto-stock-form" class="market-form is-active">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Crypto/Stock Entry Price</label>
+                            <input type="number" id="crypto-entry" class="js-calc-input" placeholder="e.g. 64000">
+                        </div>
+                        <div class="input-group">
+                            <label>Stop Loss Price</label>
+                            <input type="number" id="crypto-sl" class="js-calc-input" placeholder="e.g. 62000">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="forex-gold-form" class="market-form is-hidden">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Gold/Forex Entry Price</label>
+                            <input type="number" id="forex-entry" class="js-calc-input" placeholder="e.g. 2350.50">
+                        </div>
+                        <div class="input-group">
+                            <label>Stop Loss Price</label>
+                            <input type="number" id="forex-sl" class="js-calc-input" placeholder="e.g. 2345.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-risk-alert">
+                    Total Risk Amount: <span id="risk-amount-display">$0.00</span>
+                </div>
+
+            </section>
+
+            <section class="panel output-panel">
+                <h2>Trade Execution</h2>
+                
+                <div class="output-card">
+                    <span class="output-label">Optimal Position Size</span>
+                    <h3 id="position-size" class="output-value">0.00 Units</h3>
+                </div>
+
+                <div class="output-card">
+                    <span class="output-label">Distance to Stop Loss</span>
+                    <h3 id="sl-distance" class="output-value">0.00</h3>
+                </div>
+
+                <div id="trade-status" class="status-badge neutral">
+                    Awaiting Input...
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
